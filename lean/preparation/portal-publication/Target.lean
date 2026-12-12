@@ -46,8 +46,8 @@ def wishpool_target_prop : Prop :=
             (∀ u : Normal, derivative (lift u) = 0) ∧
             (∀ u v : Normal,
               (∑ i : Fin n,
-                (lift u).1 i * (lift v).2 i - (lift u).2 i * (lift v).1 i) =
-              ∑ i : Fin m, u.1 i * v.2 i - u.2 i * v.1 i) ∧
+                ((lift u).1 i * (lift v).2 i - (lift u).2 i * (lift v).1 i)) =
+              ∑ i : Fin m, (u.1 i * v.2 i - u.2 i * v.1 i)) ∧
             Set.range (fun (a : {a : Coordinates // zeroDifferential a}) (u : Normal) =>
               (1 / 2 : ℝ) *
                 ((fderiv ℝ (fun y : Phase => fderiv ℝ (weightedIntegral a.val) y) x)
