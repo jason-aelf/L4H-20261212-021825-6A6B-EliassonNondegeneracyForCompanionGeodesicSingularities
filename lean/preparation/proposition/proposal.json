@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $N$, take the canonical coordinates $(w,p)$ on $T^*\\mathbb R^N$ with symplectic form $\\omega=\\sum_{i=1}^N dw_i\\wedge dp_i$.",
+      "id": "canonical-phase-space",
+      "lean_fragment": "  ∀ n : ℕ, 0 < n →\n    let Coordinates := Fin n → ℝ\n    let Phase := Coordinates × Coordinates",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $M(w)$ be the companion matrix with first column $(-w_1,\\ldots,-w_N)^{\\mathsf T}$, ones on the superdiagonal and all other entries zero.",
+      "id": "companion-matrix",
+      "lean_fragment": "    let companion (w : Coordinates) : Matrix (Fin n) (Fin n) ℝ :=\n      fun i j =>\n        if j.val = 0 then -w i\n        else if j.val = i.val + 1 then 1\n        else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G(w)$ be the contravariant metric whose entries are\n$$\nG_{ij}(w)=\n\\begin{cases}\n0&i+j<N+1,\\\\\n1&i+j=N+1,\\\\\nw_{i+j-N-1}&i+j>N+1 .\n\\end{cases}\n$$",
+      "id": "contravariant-metric",
+      "lean_fragment": "    let inverseMetric (w : Coordinates) : Matrix (Fin n) (Fin n) ℝ :=\n      fun i j =>\n        if i.val + j.val + 1 < n then 0\n        else if i.val + j.val + 1 = n then 1\n        else if h : i.val + j.val - n < n then w ⟨i.val + j.val - n, h⟩\n        else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the coefficients $A_k$ of the adjugate polynomial\n$$\n\\operatorname{adj}(\\lambda\\operatorname{Id}-M(w))\n=\\sum_{k=0}^{N-1}\\lambda^{N-1-k}A_k(w),\n\\qquad\nA_k=M^k+\\sum_{j=1}^k w_j M^{k-j}.\n$$",
+      "id": "adjugate-coefficients",
+      "lean_fragment": "    let adjugateCoefficient (w : Coordinates) (k : Fin n) :\n        Matrix (Fin n) (Fin n) ℝ :=\n      companion w ^ k.val +\n        ∑ j : Fin n, if j.val < k.val then\n          w j • companion w ^ (k.val - (j.val + 1))\n        else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $I_k(w,p)=\\tfrac12 p^{\\mathsf T} A_k(w)G(w)p$ and $F=(I_0,\\ldots,I_{N-1})$. The Hamiltonian is $I_0$.",
+      "id": "geodesic-integrals",
+      "lean_fragment": "    let momentum (x : Phase) : Coordinates :=\n      fun k =>\n        let quadraticMatrix := adjugateCoefficient x.1 k * inverseMetric x.1\n        (1 / 2 : ℝ) * ∑ i : Fin n, ∑ j : Fin n,\n          x.2 i * quadraticMatrix i j * x.2 j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The phase space is the entire real cotangent bundle and the Hamiltonian has zero potential. At a point $x$ of rank $r=\\operatorname{rank}dF_x<N$, put $W=\\operatorname{span}\\{X_{I_k}(x):0\\le k<N\\}$. These Hamiltonian vectors span an isotropic subspace, and $W^\\omega=\\ker dF_x$.",
+      "id": "singular-rank-and-symplectic-slice",
+      "lean_fragment": "    ∀ x : Phase,\n      let derivative := fderiv ℝ momentum x\n      let rank := Module.finrank ℝ (LinearMap.range derivative.toLinearMap)\n      rank < n →\n        let m := n - rank\n        let Normal := (Fin m → ℝ) × (Fin m → ℝ)\n        let coordinate (v : Fin m → ℝ) (i : ℕ) : ℝ :=\n          if h : i < m then v ⟨i, h⟩ else 0\n        let zeroDifferential (a : Coordinates) : Prop :=\n          ∀ v : Phase, ∑ i : Fin n, a i * derivative v i = 0\n        ∃ elliptic hyperbolic focus : ℕ,\n          elliptic + hyperbolic + 2 * focus = m ∧\n          ∃ lift : Normal →ₗ[ℝ] Phase,\n            (∀ u : Normal, derivative (lift u) = 0) ∧\n            (∀ u v : Normal,\n              (∑ i : Fin n,\n                ((lift u).1 i * (lift v).2 i - (lift u).2 i * (lift v).1 i)) =\n              ∑ i : Fin m, (u.1 i * v.2 i - u.2 i * v.1 i)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The quadratic forms of the combinations $L_a=\\sum_{k=0}^{N-1}a_k I_k$ with $d(L_a)_x=0$, obtained from half their Hessians at $x$, descend to $W^\\omega/W$.",
+      "id": "critical-combinations-and-hessians",
+      "lean_fragment": "        let zeroDifferential (a : Coordinates) : Prop :=\n          ∀ v : Phase, ∑ i : Fin n, a i * derivative v i = 0\n        ∃ elliptic hyperbolic focus : ℕ,\n          elliptic + hyperbolic + 2 * focus = m ∧\n          ∃ lift : Normal →ₗ[ℝ] Phase,\n            (∀ u : Normal, derivative (lift u) = 0) ∧\n            (∀ u v : Normal,\n              (∑ i : Fin n,\n                ((lift u).1 i * (lift v).2 i - (lift u).2 i * (lift v).1 i)) =\n              ∑ i : Fin m, (u.1 i * v.2 i - u.2 i * v.1 i)) ∧\n            Set.range (fun (a : {a : Coordinates // zeroDifferential a}) (u : Normal) =>\n              (1 / 2 : ℝ) *\n                ((fderiv ℝ (fun y : Phase => fderiv ℝ (weightedIntegral a.val) y) x)\n                  (lift u)) (lift u)) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Nondegeneracy means that in some linear symplectic coordinates $(q,p)$ of this quotient, their span is the full span of a Williamson family. The family has $e$ elliptic blocks $q_j^2+p_j^2$, $h$ hyperbolic blocks $q_jp_j$, and $f$ focus blocks with pairs $q_jp_j+q_{j+1}p_{j+1}$ and $q_jp_{j+1}-q_{j+1}p_j$. The blocks use disjoint coordinates and $e+h+2f=N-r$.",
+      "id": "full-williamson-span",
+      "lean_fragment": "        ∃ elliptic hyperbolic focus : ℕ,\n          elliptic + hyperbolic + 2 * focus = m ∧\n          ∃ lift : Normal →ₗ[ℝ] Phase,\n            (∀ u : Normal, derivative (lift u) = 0) ∧\n            (∀ u v : Normal,\n              (∑ i : Fin n,\n                ((lift u).1 i * (lift v).2 i - (lift u).2 i * (lift v).1 i)) =\n              ∑ i : Fin m, (u.1 i * v.2 i - u.2 i * v.1 i)) ∧\n            Set.range (fun (a : {a : Coordinates // zeroDifferential a}) (u : Normal) =>\n              (1 / 2 : ℝ) *\n                ((fderiv ℝ (fun y : Phase => fderiv ℝ (weightedIntegral a.val) y) x)\n                  (lift u)) (lift u)) =\n              Set.range (fun (c : Fin m → ℝ) (u : Normal) =>\n                let q := coordinate u.1\n                let p := coordinate u.2\n                let coefficient := coordinate c\n                (∑ i : Fin elliptic,\n                  coefficient i.val * (q i.val ^ 2 + p i.val ^ 2)) +\n                (∑ i : Fin hyperbolic,\n                  let j := elliptic + i.val\n                  coefficient j * (q j * p j)) +\n                ∑ i : Fin focus,\n                  let j := elliptic + hyperbolic + 2 * i.val\n                  let k := j + 1\n                  coefficient j * (q j * p j + q k * p k) +\n                    coefficient k * (q j * p k - q k * p j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is every singular point of $F$ Eliasson nondegenerate, in every such dimension?",
+      "id": "universal-question",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    let Coordinates := Fin n → ℝ\n    let Phase := Coordinates × Coordinates\n    let companion (w : Coordinates) : Matrix (Fin n) (Fin n) ℝ :=\n      fun i j =>\n        if j.val = 0 then -w i\n        else if j.val = i.val + 1 then 1\n        else 0\n    let inverseMetric (w : Coordinates) : Matrix (Fin n) (Fin n) ℝ :=\n      fun i j =>\n        if i.val + j.val + 1 < n then 0\n        else if i.val + j.val + 1 = n then 1\n        else if h : i.val + j.val - n < n then w ⟨i.val + j.val - n, h⟩\n        else 0\n    let adjugateCoefficient (w : Coordinates) (k : Fin n) :\n        Matrix (Fin n) (Fin n) ℝ :=\n      companion w ^ k.val +\n        ∑ j : Fin n, if j.val < k.val then\n          w j • companion w ^ (k.val - (j.val + 1))\n        else 0\n    let momentum (x : Phase) : Coordinates :=\n      fun k =>\n        let quadraticMatrix := adjugateCoefficient x.1 k * inverseMetric x.1\n        (1 / 2 : ℝ) * ∑ i : Fin n, ∑ j : Fin n,\n          x.2 i * quadraticMatrix i j * x.2 j\n    let weightedIntegral (a : Coordinates) (y : Phase) : ℝ :=\n      ∑ i : Fin n, a i * momentum y i\n    ∀ x : Phase,\n      let derivative := fderiv ℝ momentum x\n      let rank := Module.finrank ℝ (LinearMap.range derivative.toLinearMap)\n      rank < n →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-8f1342ebb0ce2a3617c2a26d93ecbaca42b51710",
+  "reading": {
+    "en": {
+      "contribution": "The formal proposition tests the full real potential-free system in every positive dimension by comparing the space of reduced Hessians with the complete Williamson block family.",
+      "credit": "Alexey V. Bolsinov, Andrey Yu. Konyaev and Vladimir S. Matveev pose the question in Section Three and give the two-dimensional stationary plane in Section Four. The nondegeneracy criterion is named for Eliasson and uses Williamson’s block models.",
+      "motivation": "The question asks whether the nondegenerate local models for integrable systems apply at every singularity of the companion-matrix geodesic system.",
+      "statement": "For each positive integer $N$, take the canonical coordinates $(w,p)$ on $T^*\\mathbb R^N$ with symplectic form $\\omega=\\sum_{i=1}^N dw_i\\wedge dp_i$. Let $M(w)$ be the companion matrix with first column $(-w_1,\\ldots,-w_N)^{\\mathsf T}$, ones on the superdiagonal and all other entries zero. Let $G(w)$ be the contravariant metric whose entries are\n$$\nG_{ij}(w)=\n\\begin{cases}\n0&i+j<N+1,\\\\\n1&i+j=N+1,\\\\\nw_{i+j-N-1}&i+j>N+1 .\n\\end{cases}\n$$\nUse the coefficients $A_k$ of the adjugate polynomial\n$$\n\\operatorname{adj}(\\lambda\\operatorname{Id}-M(w))\n=\\sum_{k=0}^{N-1}\\lambda^{N-1-k}A_k(w),\n\\qquad\nA_k=M^k+\\sum_{j=1}^k w_j M^{k-j}.\n$$\nDefine $I_k(w,p)=\\tfrac12 p^{\\mathsf T} A_k(w)G(w)p$ and $F=(I_0,\\ldots,I_{N-1})$. The Hamiltonian is $I_0$.\n\nIs every singular point of $F$ Eliasson nondegenerate, in every such dimension?",
+      "title": "Are singularities of the companion-matrix geodesic system Eliasson nondegenerate?"
+    },
+    "zh": {
+      "contribution": "冻结命题对每个正整数维数的整个实余切空间逐点检验无势积分映射的奇异点，要求约化 Hessian 二次型张成完整的 Williamson 标准型空间。",
+      "credit": "Alexey V. Bolsinov、Andrey Yu. Konyaev 和 Vladimir S. Matveev 在第三节提出该问句，并在第四节给出二维零动量平稳平面。非退化性判据以 Eliasson 命名，采用 Williamson 标准型。",
+      "motivation": "这个问题考察伴随矩阵测地流可积系统的每个奇异点能否采用非退化局部标准形。",
+      "statement": "对每个正整数 $N$，在 $T^*\\mathbb R^N$ 上取典范坐标 $(w,p)$，辛形式为 $\\omega=\\sum_{i=1}^N dw_i\\wedge dp_i$。设 $M(w)$ 为伴随矩阵，第一列是 $(-w_1,\\ldots,-w_N)^{\\mathsf T}$，超对角线元素为一，其余元素为零。设 $G(w)$ 为逆变度量，其矩阵元素为\n$$\nG_{ij}(w)=\n\\begin{cases}\n0&i+j<N+1,\\\\\n1&i+j=N+1,\\\\\nw_{i+j-N-1}&i+j>N+1 .\n\\end{cases}\n$$\n设 $A_k$ 为下列多项式的系数，其值由特征矩阵的代数余子式伴随矩阵给出：\n$$\n\\operatorname{adj}(\\lambda\\operatorname{Id}-M(w))\n=\\sum_{k=0}^{N-1}\\lambda^{N-1-k}A_k(w),\n\\qquad\nA_k=M^k+\\sum_{j=1}^k w_j M^{k-j}.\n$$\n定义 $I_k(w,p)=\\tfrac12 p^{\\mathsf T} A_k(w)G(w)p$ 以及 $F=(I_0,\\ldots,I_{N-1})$。哈密顿量为 $I_0$。\n\n在上述每个维数中，$F$ 的每一个奇异点是否都满足 Eliasson 非退化性？",
+      "title": "伴随矩阵测地流可积系统的奇异点是否满足 Eliasson 非退化性？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-021825-6A6B-EliassonNondegeneracyForCompanionGeodesicSingularities",
+  "review_scope": {
+    "boundary_cases": "Rank zero gives the full tangent space for the reduced space. Corank one permits one elliptic or hyperbolic block. Zero momentum and repeated eigenvalues are included.",
+    "correspondence": {
+      "conclusion": "At every such point the stationary combinations must give the full span of one Williamson family on the reduced symplectic space.",
+      "correspondence": "The linear symplectic lift into the derivative kernel projects to a symplectic isomorphism onto the quotient. Pulling back the descended Hessians gives the range equality in Lean.",
+      "definitions": "The companion matrix, inverse metric, adjugate coefficients, quadratic integrals and real cotangent model follow the construction and Proposition Three point One.",
+      "hypotheses": "All positive dimensions and the entire real cotangent bundle are included. A point enters the test precisely when the derivative rank is below the dimension.",
+      "reviewer": "site-review-MhKsm-1CJJfNqFWaDOM3z0MTGNYbqcZ0LD1T8i1wMgE",
+      "scope": "The question appears on page nineteen in Problem One. Its other clauses ask about fiber topology, compact fibers and the bifurcation diagrams in dimensions two and three.",
+      "source_statement": "Problem One asks whether the singularities of the companion-matrix geodesic system of Section Three are nondegenerate in the sense of Eliasson."
+    },
+    "dependencies": "Proposition Three point One supplies Poisson commutation. The symplectic quotient and the Williamson classification give the criterion expressed using Mathlib’s real derivatives and finite-dimensional linear maps.",
+    "domains": "All positive dimensions and all real position and momentum values are included. The rank is the real dimension of the image of the actual derivative.",
+    "nonvacuity": "The original source displays a two-dimensional stationary zero-momentum plane. The Hessians there have a common radical, so the plane gives a counterexample to the universal assertion.",
+    "preparer": "site-publication-8f1342ebb0ce2a3617c2a26d93ecbaca42b51710",
+    "reviewer": "site-review-MhKsm-1CJJfNqFWaDOM3z0MTGNYbqcZ0LD1T8i1wMgE",
+    "source_sha256": "5cba294749ad9ef699525203bdabb8926b54746982263b3dcb551e5985e98137",
+    "target_digest": "2f6a4c91d826fa8d635cd024e14986ad085e1d4d56b826da6858c1f3ed2d7b24"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexey V. Bolsinov",
+      "Andrey Yu. Konyaev",
+      "Vladimir S. Matveev"
+    ],
+    "locator": "Section Three, page nineteen, Problem One, the question about Eliasson nondegeneracy.",
+    "path": "README.md",
+    "prior_credit": "Bolsinov, Konyaev and Matveev give the commuting integrals in Proposition Three point One and display the two-dimensional potential-free system in Section Four, subsection One. Its stationary zero-momentum plane supplies a counterexample to universal Eliasson nondegeneracy. The criterion takes its name from Eliasson.",
+    "revision": "8f1342ebb0ce2a3617c2a26d93ecbaca42b51710",
+    "sha256": "5cba294749ad9ef699525203bdabb8926b54746982263b3dcb551e5985e98137"
+  },
+  "source_digest": "5cba294749ad9ef699525203bdabb8926b54746982263b3dcb551e5985e98137",
+  "sources": {
+    "README.md": {
+      "sha256": "5cba294749ad9ef699525203bdabb8926b54746982263b3dcb551e5985e98137"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    let Coordinates := Fin n → ℝ\n    let Phase := Coordinates × Coordinates\n    let companion (w : Coordinates) : Matrix (Fin n) (Fin n) ℝ :=\n      fun i j =>\n        if j.val = 0 then -w i\n        else if j.val = i.val + 1 then 1\n        else 0\n    let inverseMetric (w : Coordinates) : Matrix (Fin n) (Fin n) ℝ :=\n      fun i j =>\n        if i.val + j.val + 1 < n then 0\n        else if i.val + j.val + 1 = n then 1\n        else if h : i.val + j.val - n < n then w ⟨i.val + j.val - n, h⟩\n        else 0\n    let adjugateCoefficient (w : Coordinates) (k : Fin n) :\n        Matrix (Fin n) (Fin n) ℝ :=\n      companion w ^ k.val +\n        ∑ j : Fin n, if j.val < k.val then\n          w j • companion w ^ (k.val - (j.val + 1))\n        else 0\n    let momentum (x : Phase) : Coordinates :=\n      fun k =>\n        let quadraticMatrix := adjugateCoefficient x.1 k * inverseMetric x.1\n        (1 / 2 : ℝ) * ∑ i : Fin n, ∑ j : Fin n,\n          x.2 i * quadraticMatrix i j * x.2 j\n    let weightedIntegral (a : Coordinates) (y : Phase) : ℝ :=\n      ∑ i : Fin n, a i * momentum y i\n    ∀ x : Phase,\n      let derivative := fderiv ℝ momentum x\n      let rank := Module.finrank ℝ (LinearMap.range derivative.toLinearMap)\n      rank < n →\n        let m := n - rank\n        let Normal := (Fin m → ℝ) × (Fin m → ℝ)\n        let coordinate (v : Fin m → ℝ) (i : ℕ) : ℝ :=\n          if h : i < m then v ⟨i, h⟩ else 0\n        let zeroDifferential (a : Coordinates) : Prop :=\n          ∀ v : Phase, ∑ i : Fin n, a i * derivative v i = 0\n        ∃ elliptic hyperbolic focus : ℕ,\n          elliptic + hyperbolic + 2 * focus = m ∧\n          ∃ lift : Normal →ₗ[ℝ] Phase,\n            (∀ u : Normal, derivative (lift u) = 0) ∧\n            (∀ u v : Normal,\n              (∑ i : Fin n,\n                ((lift u).1 i * (lift v).2 i - (lift u).2 i * (lift v).1 i)) =\n              ∑ i : Fin m, (u.1 i * v.2 i - u.2 i * v.1 i)) ∧\n            Set.range (fun (a : {a : Coordinates // zeroDifferential a}) (u : Normal) =>\n              (1 / 2 : ℝ) *\n                ((fderiv ℝ (fun y : Phase => fderiv ℝ (weightedIntegral a.val) y) x)\n                  (lift u)) (lift u)) =\n              Set.range (fun (c : Fin m → ℝ) (u : Normal) =>\n                let q := coordinate u.1\n                let p := coordinate u.2\n                let coefficient := coordinate c\n                (∑ i : Fin elliptic,\n                  coefficient i.val * (q i.val ^ 2 + p i.val ^ 2)) +\n                (∑ i : Fin hyperbolic,\n                  let j := elliptic + i.val\n                  coefficient j * (q j * p j)) +\n                ∑ i : Fin focus,\n                  let j := elliptic + hyperbolic + 2 * i.val\n                  let k := j + 1\n                  coefficient j * (q j * p j + q k * p k) +\n                    coefficient k * (q j * p k - q k * p j))\n",
+    "state": "preparing",
+    "target_digest": "2f6a4c91d826fa8d635cd024e14986ad085e1d4d56b826da6858c1f3ed2d7b24"
+  },
+  "target_id": "proposition"
+}
