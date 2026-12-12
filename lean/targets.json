@@ -24,6 +24,30 @@
           "value": "这个问题确定辛几何中的非退化局部标准形能否用于这一显式测地流可积系统的临界点。"
         }
       },
+      "review": {
+        "boundary_cases": "Rank zero gives the full tangent space for the reduced space. Corank one permits one elliptic or hyperbolic block. Zero momentum and repeated eigenvalues are included.",
+        "correspondence": {
+          "conclusion": "At every such point the stationary combinations must give the full span of one Williamson family on the reduced symplectic space.",
+          "correspondence": "The linear symplectic lift into the derivative kernel projects to a symplectic isomorphism onto the quotient. Pulling back the descended Hessians gives the range equality in Lean.",
+          "definitions": "The companion matrix, inverse metric, adjugate coefficients, quadratic integrals and real cotangent model follow the construction and Proposition Three point One.",
+          "hypotheses": "All positive dimensions and the entire real cotangent bundle are included. A point enters the test precisely when the derivative rank is below the dimension.",
+          "reviewer": "site-review-MhKsm-1CJJfNqFWaDOM3z0MTGNYbqcZ0LD1T8i1wMgE",
+          "scope": "The question appears on page nineteen in Problem One. Its other clauses ask about fiber topology, compact fibers and the bifurcation diagrams in dimensions two and three.",
+          "source_statement": "Problem One asks whether the singularities of the companion-matrix geodesic system of Section Three are nondegenerate in the sense of Eliasson."
+        },
+        "dependencies": "Proposition Three point One supplies Poisson commutation. The symplectic quotient and the Williamson classification give the criterion expressed using Mathlib’s real derivatives and finite-dimensional linear maps.",
+        "domains": "All positive dimensions and all real position and momentum values are included. The rank is the real dimension of the image of the actual derivative.",
+        "evidence": {
+          "audit_sha256": "2998ce63d8f18b9ce2abfdc549d404292cd3bcde3b8b566e6e537d2f76bc681e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "218a5b7845635b37d29f33e8a9ad8b1413590c3d222ea49807fd05555081a4ac"
+        },
+        "nonvacuity": "The original source displays a two-dimensional stationary zero-momentum plane. The Hessians there have a common radical, so the plane gives a counterexample to the universal assertion.",
+        "preparer": "site-publication-8f1342ebb0ce2a3617c2a26d93ecbaca42b51710",
+        "reviewer": "site-review-MhKsm-1CJJfNqFWaDOM3z0MTGNYbqcZ0LD1T8i1wMgE",
+        "source_sha256": "5cba294749ad9ef699525203bdabb8926b54746982263b3dcb551e5985e98137",
+        "target_digest": "2f6a4c91d826fa8d635cd024e14986ad085e1d4d56b826da6858c1f3ed2d7b24"
+      },
       "source": {
         "authors": [
           "Alexey V. Bolsinov",
@@ -36,7 +60,7 @@
         "revision": "8f1342ebb0ce2a3617c2a26d93ecbaca42b51710",
         "sha256": "5cba294749ad9ef699525203bdabb8926b54746982263b3dcb551e5985e98137"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2f6a4c91d826fa8d635cd024e14986ad085e1d4d56b826da6858c1f3ed2d7b24"
     }
   }
