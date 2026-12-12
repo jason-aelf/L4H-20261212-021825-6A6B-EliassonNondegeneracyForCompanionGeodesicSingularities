@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one is included, as is the zero covector over every base point.",
+      "clause": "canonical-phase-space",
+      "conclusion": "All real cotangent points are in the domain of the ensuing singularity test.",
+      "definitions": "The product of the two real coordinate spaces is the entire cotangent bundle of real affine space.",
+      "dependencies": "The canonical symplectic pairing is expressed by the coordinate sums in the lift condition.",
+      "hypotheses": "Only positivity of the dimension is imposed at this stage of the proposition.",
+      "nonvacuity": "Dimension two satisfies the positivity hypothesis and has the stationary plane in the paper.",
+      "quantifiers": "The dimension ranges over positive natural numbers and both coordinate vectors range over the reals.",
+      "scope_and_credit": "The cotangent domain comes from Section Three and Proposition Three point One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one the first column supplies the only entry and the superdiagonal is empty.",
+      "clause": "companion-matrix",
+      "conclusion": "The matrix used in every coefficient has the signs and coordinate order of the original construction.",
+      "definitions": "The negative base coordinates form the first column and the superdiagonal entries equal one.",
+      "dependencies": "Lean numbers coordinates from zero and uses the row plus one to identify the superdiagonal.",
+      "hypotheses": "Equation Eighteen specifies the companion matrix throughout the full real affine space.",
+      "nonvacuity": "The finite coordinate rule defines a matrix even at repeated or nonreal eigenvalues.",
+      "quantifiers": "The row and column run through all coordinate indices for every real base point.",
+      "scope_and_credit": "Bolsinov, Konyaev and Matveev specify this model in Equation Eighteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension one uses the antidiagonal branch alone. The first entry beyond the antidiagonal uses the first base coordinate.",
+      "clause": "contravariant-metric",
+      "conclusion": "The branches reproduce the contravariant metric matrix of Equation Nineteen.",
+      "definitions": "The entries are zero before the antidiagonal, one on it, and the indicated base coordinate after it.",
+      "dependencies": "The printed indices begin at one. Shifting both matrix indices and the coordinate index yields the Lean formula.",
+      "hypotheses": "In the last branch the zero-based index is between zero and dimension minus two.",
+      "nonvacuity": "The antidiagonal exists in every positive dimension and the entry formula is defined everywhere.",
+      "quantifiers": "The three cases apply to every matrix entry for each real base point and positive dimension.",
+      "scope_and_credit": "Equation Nineteen is the inverse metric in the original geodesic construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zeroth coefficient is the identity and the final coefficient is the constant term.",
+      "clause": "adjugate-coefficients",
+      "conclusion": "Coefficient comparison in the adjugate identity gives the matrix power formula and the stated ordering.",
+      "definitions": "The adjugate coefficients are companion powers plus the indicated base-coordinate-weighted lower powers.",
+      "dependencies": "The determinant times the inverse on invertible parameters has the same polynomial continuation as the cofactor adjugate.",
+      "hypotheses": "The determinant polynomial of the signed companion matrix has the base coordinates as its successive nonleading coefficients.",
+      "nonvacuity": "The polynomial expression extends to every spectral parameter, including an eigenvalue of the companion matrix.",
+      "quantifiers": "The coefficient index runs from zero through dimension minus one and the inner sum ends at that index.",
+      "scope_and_credit": "The adjugate polynomial follows Equation Eighteen. The Chinese statement expressly identifies the cofactor adjugate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zeroth coefficient yields the geodesic Hamiltonian and every integral is quadratic homogeneous in the momenta.",
+      "clause": "geodesic-integrals",
+      "conclusion": "The explicit sum is the pairing in Equation Twenty with the adjoint acting on the cotangent argument.",
+      "definitions": "The quadratic matrix is the adjugate coefficient multiplied on the right by the inverse metric.",
+      "dependencies": "Transposing the adjoint action in the real pairing places the coefficient before the inverse metric.",
+      "hypotheses": "The two arguments use the same momentum vector and the Hamiltonian has zero potential.",
+      "nonvacuity": "Zero momentum is allowed. Proposition Three point One also supplies functional independence almost everywhere.",
+      "quantifiers": "There is one integral for each coefficient at every base point and every real momentum.",
+      "scope_and_credit": "Proposition Three point One gives the integrals. Section Four uses the same pair in dimension two with the second sign reversed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At rank zero the quotient is the full tangent space. At corank one the model has one pair of coordinates.",
+      "clause": "singular-rank-and-symplectic-slice",
+      "conclusion": "The lift preserves the symplectic form and induces a symplectic isomorphism onto the quotient by the Hamiltonian span.",
+      "definitions": "The Hamiltonian span is isotropic, its symplectic orthogonal is the derivative kernel, and the lift lands in that kernel.",
+      "dependencies": "Rank-nullity gives the quotient dimension. A linear section of the quotient map furnishes a lift in the reverse direction.",
+      "hypotheses": "Poisson commutation supplies isotropy. The canonical symplectic form identifies Hamiltonian vectors with differentials.",
+      "nonvacuity": "Zero momentum has rank zero by homogeneity in the momentum, so the rank guard has instances in the paper’s system.",
+      "quantifiers": "Every phase point whose derivative rank is smaller than the dimension enters the test.",
+      "scope_and_credit": "The reduced space expands the Eliasson condition in Problem One using the integrals of Proposition Three point One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At rank zero every coefficient vector is eligible. At positive rank the condition is the kernel of the weighted differential map.",
+      "clause": "critical-combinations-and-hessians",
+      "conclusion": "Its Hessian annihilates the Hamiltonian span and gives the quotient quadratic form pulled back by the lift.",
+      "definitions": "The iterated derivative of the weighted integral gives the Hessian, whose diagonal evaluation has a factor of one half.",
+      "dependencies": "Differentiating the Poisson commutation identity leaves the Hessian term at a point where the weighted differential vanishes.",
+      "hypotheses": "The weighted integral has zero first derivative at the point and Poisson commutes with every integral.",
+      "nonvacuity": "The space of eligible coefficients has dimension equal to the corank and includes zero.",
+      "quantifiers": "All coefficient vectors with vanishing weighted differential are included and the resulting form is evaluated on every normal vector.",
+      "scope_and_credit": "These are the critical quadratic combinations for the Eliasson question about the map of Proposition Three point One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Counts may be zero. Corank one permits one elliptic or hyperbolic block.",
+      "clause": "full-williamson-span",
+      "conclusion": "The two ranges are equal as sets of quadratic functions. Linearity in the coefficients makes this equality one of full spans.",
+      "definitions": "The model spans the elliptic square sum, the hyperbolic product and both focus generators on consecutive coordinate pairs.",
+      "dependencies": "One common symplectic lift is used for all coefficient vectors. The block offsets keep the indices valid.",
+      "hypotheses": "The counts sum to the corank with weight two for focus blocks, and every block uses disjoint coordinates.",
+      "nonvacuity": "Every positive corank admits block counts, and the model span contains a nondegenerate form obtained by summing a suitable generator in each block.",
+      "quantifiers": "The elliptic, hyperbolic and focus counts are existential natural numbers and both sides use all eligible coefficients.",
+      "scope_and_credit": "Problem One invokes Eliasson nondegeneracy. The block-family test uses Williamson’s classification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The printed dimension-two and dimension-three restriction applies to the neighboring bifurcation-diagram question.",
+      "clause": "universal-question",
+      "conclusion": "The frozen proposition is the affirmative universal assertion, which the stationary zero-momentum example falsifies.",
+      "definitions": "Singular points have derivative rank smaller than the dimension and nondegeneracy is the full reduced Williamson condition.",
+      "dependencies": "The common radical at these rank-zero points survives every linear symplectic change of coordinates.",
+      "hypotheses": "The system is the real companion-matrix geodesic system immediately preceding Problem One in Section Three.",
+      "nonvacuity": "Section Four exhibits the stationary plane in dimension two and gives the explicit integrals that determine its degenerate Hessians.",
+      "quantifiers": "The question ranges over every positive dimension and every singular phase point of this momentum map.",
+      "scope_and_credit": "Bolsinov, Konyaev and Matveev pose the question on page nineteen. Their page twenty-seven example receives prior-solution credit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "218a5b7845635b37d29f33e8a9ad8b1413590c3d222ea49807fd05555081a4ac",
+  "repository": "lean4human/L4H-20261212-021825-6A6B-EliassonNondegeneracyForCompanionGeodesicSingularities",
+  "reviewer_operation": "site-review-MhKsm-1CJJfNqFWaDOM3z0MTGNYbqcZ0LD1T8i1wMgE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The freezing preserves the complete independent Eliasson question in Problem One and its model in Equations Eighteen through Twenty. Every positive dimension and every singular rank of the full real system are covered. The reduced Hessian space is tested against all Williamson types. Section Four supplies the two-dimensional counterexample. The adjacent questions concern fiber topology, compact fibers and bifurcation diagrams.",
+  "source_digest": "5cba294749ad9ef699525203bdabb8926b54746982263b3dcb551e5985e98137",
+  "target_id": "proposition"
+}
